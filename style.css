@@ -1,0 +1,320 @@
+@layer global {
+    /* FONTS */
+
+    /* Poppins */
+    /* https://gwfh.mranftl.com/fonts */
+
+    @font-face {
+        font-display: swap;
+        font-family: 'Poppins';
+        font-style: normal;
+        font-weight: 200;
+        src: url('./fonts/poppins-v24-latin-200.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+    }
+
+    @font-face {
+        font-display: swap;
+        font-family: 'Poppins';
+        font-style: normal;
+        font-weight: 400;
+        src: url('./fonts/poppins-v24-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+    }
+
+    @font-face {
+        font-display: swap;
+        font-family: 'Poppins';
+        font-style: normal;
+        font-weight: 600;
+        src: url('./fonts/poppins-v24-latin-600.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+    }
+
+    :root {
+        /* COLORS */
+        --c-blue: hsl(212, 86%, 64%);
+        --c-cyan: hsl(180, 62%, 55%);
+        --c-gray-100: hsl(0, 0%, 98%);
+        --c-gray-400: hsl(210, 6%, 44%);
+        --c-gray-500: hsl(234, 12%, 34%);
+        --c-orange: hsl(34, 97%, 64%);
+        --c-red: hsl(0, 78%, 62%);
+        --c-white: hsl(0, 0%, 100%);
+
+        /* FONT FAMILIES */
+        --font-sans: Poppins, Arial, Helvetica, sans-serif;
+
+        /* FONT SIZES */
+        --fs-13: calc(13 / 16 * 1rem);
+        --fs-15: calc(15 / 16 * 1rem);
+        --fs-20: calc(20 / 16 * 1rem);
+        --fs-24: calc(24 / 16 * 1rem);
+        --fs-36: calc(36 / 16 * 1rem);
+
+        /* SPACING */
+        --sp-8: 8px;
+        --sp-16: 16px;
+        --sp-24: 24px;
+        --sp-32: 32px;
+        --sp-40: 40px;
+    }
+
+    /* CSS RESET */
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Improve media defaults */
+    img,
+    picture,
+    video,
+    canvas,
+    svg {
+        display: block;
+        height: auto;
+        max-width: 100%;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    body {
+        background-color: var(--c-gray-100);
+        color: var(--c-gray-500);
+        font-family: var(--font-sans);
+        font-weight: 400;
+        line-height: 1.5;
+    }
+
+    .container {
+        margin-inline: auto;
+        margin-top: 2rem;
+        max-width: calc(350 / 16 * 1rem);
+        width: calc(100% - 30px);
+    }
+
+    header {
+        margin-inline: auto;
+        text-align: center;
+    }
+
+    header p {
+        margin-top: var(--sp-16);
+        margin-bottom: 3rem;
+    }
+}
+
+@layer component {
+    .card-grid {
+        display: grid;
+        gap: var(--sp-32);
+    }
+
+    .card {
+        background-color: var(--c-white);
+        border-radius: var(--sp-8);
+        box-shadow: 0px 15px 30px -11px rgba(131, 166, 210, 0.5);
+        padding: var(--sp-32);
+
+        .card__description {
+            color: var(--c-gray-400);
+            margin-top: var(--sp-8);
+        }
+
+        .card__image {
+            margin-top: var(--sp-32);
+            margin-left: auto;
+        }
+    }
+
+    [data-card-name='supervisor'] {
+        border-top: 4px solid var(--c-cyan);
+    }
+
+    [data-card-name='team-builder'] {
+        border-top: 4px solid var(--c-red);
+    }
+
+    [data-card-name='karma'] {
+        border-top: 4px solid var(--c-orange);
+    }
+
+    [data-card-name='calculator'] {
+        border-top: 4px solid var(--c-blue);
+    }
+
+    .attribution {
+        color: #999;
+        font-size: 0.6875rem;
+        margin-top: var(--sp-32);
+        text-align: center;
+    }
+
+    .attribution a:link,
+    .attribution a:visited {
+        color: #999;
+        text-decoration: underline;
+    }
+
+    .attribution a:focus {
+        outline-color: #999;
+    }
+}
+
+@layer utility {
+    .text-preset-1 {
+        font-family: var(--font-sans);
+        font-size: var(--fs-24);
+        font-weight: 600;
+        letter-spacing: 0.25px;
+        line-height: 1.4;
+    }
+
+    .text-preset-2 {
+        font-family: var(--font-sans);
+        font-size: var(--fs-24);
+        font-weight: 200;
+        letter-spacing: 0.25px;
+        line-height: 1.4;
+    }
+
+    .text-preset-3 {
+        font-family: var(--font-sans);
+        font-size: var(--fs-20);
+        font-weight: 600;
+        letter-spacing: 0;
+        line-height: 1.35;
+    }
+
+    .text-preset-4 {
+        font-family: var(--font-sans);
+        font-size: var(--fs-15);
+        font-weight: 400;
+        letter-spacing: 0;
+        line-height: 1.4;
+    }
+
+    .text-preset-5 {
+        font-family: var(--font-sans);
+        font-size: var(--fs-13);
+        font-weight: 400;
+        letter-spacing: 0;
+        line-height: 1.6;
+    }
+
+    /* https://www.accessibility-developer-guide.com/examples/hiding-elements/visually/ */
+    .visually-hidden {
+        position: absolute;
+        left: -10000px;
+        top: auto;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+
+        &.skip:focus {
+            background-color: white;
+            border: 1px solid;
+            padding: 10px;
+            left: 0;
+            width: auto;
+            height: auto;
+        }
+    }
+}
+
+@layer media {
+    @media (width >= calc(768 / 16 * 1rem)) and (width <= calc(1024 / 16 * 1rem)) {
+        .text-preset-1 {
+            font-size: var(--fs-36);
+        }
+
+        .text-preset-2 {
+            font-size: var(--fs-36);
+        }
+
+        .container {
+            margin-top: 3rem;
+            max-width: calc(660 / 16 * 1rem);
+            width: calc(100% - 80px);
+        }
+
+        header {
+            max-width: calc(540 / 16 * 1rem);
+        }
+
+        .card-grid {
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-areas:
+                '... two  two   ....'
+                'one one  three three'
+                '... four four   ....';
+        }
+
+        [data-card-name='supervisor'] {
+            grid-area: one;
+        }
+
+        [data-card-name='team-builder'] {
+            grid-area: two;
+        }
+
+        [data-card-name='karma'] {
+            grid-area: three;
+        }
+
+        [data-card-name='calculator'] {
+            grid-area: four;
+        }
+    }
+
+    @media (width > calc(1024 / 16 * 1rem)) {
+        .text-preset-1 {
+            font-size: var(--fs-36);
+        }
+
+        .text-preset-2 {
+            font-size: var(--fs-36);
+        }
+
+        .container {
+            margin-top: 4rem;
+            max-width: calc(1100 / 16 * 1rem);
+            width: calc(100% - 80px);
+        }
+
+        header {
+            max-width: calc(540 / 16 * 1rem);
+        }
+
+        .card-grid {
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-areas:
+                '... two   ....'
+                'one two   four'
+                'one three four'
+                '... three ....';
+        }
+
+        [data-card-name='supervisor'] {
+            grid-area: one;
+        }
+
+        [data-card-name='team-builder'] {
+            grid-area: two;
+        }
+
+        [data-card-name='karma'] {
+            grid-area: three;
+        }
+
+        [data-card-name='calculator'] {
+            grid-area: four;
+        }
+    }
+}
